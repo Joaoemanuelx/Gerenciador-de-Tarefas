@@ -3,13 +3,14 @@ import { UserController } from "../controller/userController.js";
 import { createUserSchema } from "../middlewares/userValidator.js";
 import { validateSchema } from "../middlewares/validateSchema.js";
 import { UserParams } from "../types/userTypes.js";
+import passport from "passport";
 
 const userController = new UserController();
 const userRoutes = Router();
 
-userRoutes.post("/users", validateSchema(createUserSchema), (req, res) => userController.createUser(req, res));
-userRoutes.get("/users", (req, res) => userController.listarUsuarios(req, res));
-userRoutes.get<UserParams>("/users/:id", (req, res) => userController.listarUsuarioId(req, res));
-userRoutes.delete<UserParams>("/users/:id", (req, res) => userController.apagarUsuario(req, res));
+userRoutes.post("/criar", validateSchema(createUserSchema), (req, res) => userController.createUser(req, res));
+userRoutes.get("/listar", (req, res) => userController.listarUsuarios(req, res));
+userRoutes.get<UserParams>("/users/:id", passport.authenticate("jwt", { session: false }), (req, res) => userController.listarUsuarioId(req, res));
+userRoutes.delete<UserParams>("/users/:id", passport.authenticate("jwt", { session: false }), (req, res) => userController.apagarUsuario(req, res));
 
 export default userRoutes;

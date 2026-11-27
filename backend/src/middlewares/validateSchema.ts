@@ -13,7 +13,7 @@ export const validateSchema = (schema: ZodType): RequestHandler => {
         } catch (error) {
             if (error instanceof ZodError) {
                 return res.status(400).json({
-                    message: "Erro de validação nos dados enviados",
+                    message: error.issues[0].message,
                     errors: error.issues.map((err) => ({
                         field: err.path.join("."),
                         message: err.message

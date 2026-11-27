@@ -6,6 +6,7 @@ import userRoutes from "./routes/userRoutes.js";
 import tarefaRoutes from "./routes/tarefaRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import "./middlewares/localStrategy.js";
+import "./middlewares/jwtStrategy.js";
 
 const app = express();
 
@@ -16,7 +17,6 @@ app.use(cors({
 
 app.use(express.json());
 app.use(cookieParser());
-
 app.use(passport.initialize());
 
 app.use("/users", userRoutes);
