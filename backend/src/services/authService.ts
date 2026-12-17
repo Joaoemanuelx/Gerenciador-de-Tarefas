@@ -19,7 +19,7 @@ export class AuthService {
       },
       process.env.JWT_SECRET!,
       {
-        expiresIn: "30s"
+        expiresIn: "60s"
       }
     );
 

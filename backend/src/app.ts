@@ -5,6 +5,7 @@ import passport from "passport";
 import userRoutes from "./routes/userRoutes.js";
 import tarefaRoutes from "./routes/tarefaRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import projetoRoutes from "./routes/projetoRoutes.js";
 import "./middlewares/localStrategy.js";
 import "./middlewares/jwtStrategy.js";
 
@@ -22,6 +23,7 @@ app.use(passport.initialize());
 app.use("/users", userRoutes);
 app.use("/tarefas", tarefaRoutes);
 app.use("/auth", authRoutes);
+app.use("/projetos", projetoRoutes);
 
 app.get("/health", (_req, res) => {
   return res.status(200).json({

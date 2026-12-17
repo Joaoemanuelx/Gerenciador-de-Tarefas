@@ -7,16 +7,28 @@ datasource db {
   url      = env("DBURL")
 }
 
+model Projeto{
+  id    String  @id @default(uuid())
+  nome  String
+  descricao String
+  userId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tarefa Tarefa[]
+}
+
 model Tarefa{
   id    String  @id @default(uuid())
   nome  String 
   descricao String 
   status Status @default(EmEspera)
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
-  userId  String
+  updatedAt DateTime  @updatedAt
+  projetoId String
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projeto Projeto @relation(fields: [projetoId], references: [id], onDelete: Cascade)
 }
 
 model User {
@@ -27,7 +39,7 @@ model User {
   role  Role  @default(Usuario)
   createdAt DateTime  @default(now())
   
-  tarefas Tarefa[]
+  projeto Projeto[]
 }
 
 enum Status {

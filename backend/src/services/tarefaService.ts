@@ -5,6 +5,7 @@ type TarefaRecord = Awaited<ReturnType<typeof prisma.tarefa.findMany>>[number];
 interface CreateTarefaDTO {
     nome: string;
     descricao: string;
+    projetoId: string;
     userId: string;
 }
 
@@ -22,14 +23,24 @@ interface OutputTarefaDTO {
 }
 
 export class TarefaService {
-    async createTarefa({nome, descricao, userId}: CreateTarefaDTO): Promise<OutputTarefaDTO> {
+    async createTarefa({nome, descricao, projetoId, userId}: CreateTarefaDTO): Promise<OutputTarefaDTO> {
+        const projeto = await prisma.projeto.findFirst({
+            where: {
+                id: projetoId,
+                userId: userId
+            }
+        });
+        if (!projeto) {
+            throw new Error("Projeto não encontrado");
+        }
+
         const tarefa = await prisma.tarefa.create({
             data: {
                 nome,
                 descricao,
-                user: {
+                projeto: {
                     connect: {
-                        id: userId
+                        id: projetoId
                     }
                 }
             }

@@ -13,7 +13,13 @@ export class TarefaController {
             });
             }
             const { nome, descricao } = req.body;
-            const tarefa = await tarefaService.createTarefa({ nome, descricao, userId: req.user.id });
+            const { projetoId } = req.params;
+             if (typeof projetoId !== "string") {
+            return res.status(400).json({
+                message: "ID do projeto inválido"
+            });
+        }
+            const tarefa = await tarefaService.createTarefa({ nome, descricao, projetoId, userId: req.user.id });
             res.status(201).json(tarefa);
         } catch (error: any) {
             console.error(error);

@@ -16,7 +16,7 @@ export class AuthController {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
-            maxAge: 30 * 1000
+            maxAge: 60 * 1000
         });
         return res.status(200).json({ user: logado.user });    
     }catch (error: any) {

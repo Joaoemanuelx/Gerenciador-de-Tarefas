@@ -9,7 +9,7 @@ import passport from "passport";
 const tarefaController = new TarefaController();
 const tarefaRoutes = Router();
 
-tarefaRoutes.post("/tarefas", passport.authenticate("jwt", { session: false }), validateSchema(createTarefaSchema), (req, res) => tarefaController.createTarefa(req, res));
+tarefaRoutes.post("/tarefas/:projetoId", passport.authenticate("jwt", { session: false }), validateSchema(createTarefaSchema), (req, res) => tarefaController.createTarefa(req, res));
 tarefaRoutes.get<TarefaParams>("/tarefas/:id", passport.authenticate("jwt", { session: false }), (req, res) => tarefaController.listarTarefaId(req, res));
 tarefaRoutes.patch<TarefaParams>("/tarefas/:id", passport.authenticate("jwt", { session: false }), validateSchema(updateTarefaSchema), (req, res) => tarefaController.updateTarefa(req, res));
 tarefaRoutes.delete<TarefaParams>("/tarefas/:id", passport.authenticate("jwt", { session: false }), (req, res) => tarefaController.deleteTarefa(req, res));
