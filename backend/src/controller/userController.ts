@@ -7,8 +7,8 @@ const userService = new UserService();
 export class UserController {
     async createUser(req: Request, res: Response) {
         try {
-            const { nome, email, password } = req.body;
-            const user = await userService.createUser({ nome, email, password });
+            const { nome, email, password, codigoAdm } = req.body;
+            const user = await userService.createUser({ nome, email, password, codigoAdm });
             res.status(201).json(user);
         } catch (error: any) {
             console.error(error);

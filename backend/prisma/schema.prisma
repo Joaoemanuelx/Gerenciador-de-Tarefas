@@ -34,12 +34,25 @@ model Tarefa{
 model User {
   id    String  @id @default(uuid())
   nome  String  @unique
-  email  String  @unique  
+  email  String  @unique
+  codigoAdm String?
   senha String  
   role  Role  @default(Usuario)
   createdAt DateTime  @default(now())
   
   projeto Projeto[]
+  refreshToken RefreshToken[]
+}
+
+model RefreshToken {
+  id  String @id @default(uuid())
+  hash  String @unique
+  userId  String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 enum Status {

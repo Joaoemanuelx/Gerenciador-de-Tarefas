@@ -5,7 +5,7 @@ import { Request } from "express";
 import { prisma } from "../database/prisma.js";
 
 const cookieExtractor = (req: Request): string | null => {
-  return req?.cookies?.token ?? null;
+  return req?.cookies?.accesstoken ?? null;
 };
 
 const opts = {
