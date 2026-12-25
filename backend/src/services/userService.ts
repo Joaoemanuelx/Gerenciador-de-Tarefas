@@ -30,7 +30,6 @@ export class UserService {
             throw new Error ("Email ja cadastrado");
         }
 
-        // const role = codigoAdm === process.env.CODIGO_ADM ? "Admin" : "Usuario";
         let role: Role;
         if (codigoAdm === process.env.CODIGO_ADM) {
             role = "Admin";
